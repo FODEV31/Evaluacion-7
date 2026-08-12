@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Países y PIB</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- CDN de Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Registro y Gestión de Países</h1>
+        <p>Evaluación de Base de Datos - Transacciones y PG-Cursor</p>
+    </header>
+
+    <main class="container">
+
+        <div id="alert-box" class="alert hidden"></div>
+
+        <div class="grid-forms">
+
+            <section class="card">
+                <h2>Agregar Nuevo País</h2>
+                <form id="form-crear">
+                    <div class="form-group">
+                        <label for="crear-nombre">Nombre del País *</label>
+                        <input type="text" id="crear-nombre" placeholder="ej: Canadá" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="crear-continente">Continente *</label>
+                        <input type="text" id="crear-continente" placeholder="ej: América" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="crear-poblacion">Población *</label>
+                        <input type="number" id="crear-poblacion" placeholder="ej: 38000000" min="0" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="crear-pib2019">PIB 2019 (USD)</label>
+                            <input type="number" step="0.01" id="crear-pib2019" placeholder="ej: 1736.4">
+                        </div>
+                        <div class="form-group">
+                            <label for="crear-pib2020">PIB 2020 (USD)</label>
+                            <input type="number" step="0.01" id="crear-pib2020" placeholder="ej: 1644.0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar País</button>
+                </form>
+            </section>
+
+
+            <section class="card danger-card">
+                <h2>Eliminar País</h2>
+                <form id="form-eliminar">
+                    <div class="form-group">
+                        <label for="eliminar-nombre">Nombre exacto del País *</label>
+                        <input type="text" id="eliminar-nombre" placeholder="ej: Chile" required>
+                    </div>
+                    <p class="help-text">Esta acción eliminará los registros de las tablas <code>paises</code> y <code>paises_pib</code>, y generará un registro de auditoría en <code>paises_data_web</code>.</p>
+                    <button type="submit" class="btn btn-danger">Eliminar Registro</button>
+                </form>
+            </section>
+        </div>
+
+
+        <section class="card">
+            <div class="table-header">
+                <h2>Listado de Países Registrados</h2>
+                
+
+                <div class="pagination-controls">
+                    <label for="select-limite">Mostrar:</label>
+                    <select id="select-limite">
+                        <option value="5">5 registros</option>
+                        <option value="10" selected>10 registros</option>
+                        <option value="20">20 registros</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabla de datos -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>País</th>
+                            <th>Continente</th>
+                            <th>Población</th>
+                            <th>PIB 2019</th>
+                            <th>PIB 2020</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-body">
+                        <tr>
+                            <td colspan="6" class="text-center">Cargando información desde la base de datos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div class="pagination-actions">
+                <button id="btn-anterior" class="btn btn-secondary" disabled>⬅️ Anterior</button>
+                <span id="info-paginacion">Mostrando registros...</span>
+                <button id="btn-siguiente" class="btn btn-secondary">Siguiente ➡️</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
